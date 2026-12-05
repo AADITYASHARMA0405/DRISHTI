@@ -1,0 +1,181 @@
+<View>
+  <Image name="image" value="$image" zoom="true"/>
+  <Header value="Volunteer ID (match the person to the registration photos; same person = same ID on every camera)"/>
+  <Number name="person_id" toName="image" min="1" required="true"/>
+  <View style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+    <View><Header value="upper garment"/>
+      <Choices name="upper_garment" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="saree"/>
+        <Choice value="kurta"/>
+        <Choice value="kurti"/>
+        <Choice value="salwar_kameez_top"/>
+        <Choice value="blouse"/>
+        <Choice value="shirt"/>
+        <Choice value="t_shirt"/>
+        <Choice value="jacket"/>
+        <Choice value="sweater"/>
+        <Choice value="hoodie"/>
+        <Choice value="coat"/>
+        <Choice value="sherwani"/>
+        <Choice value="lehenga_choli"/>
+        <Choice value="dress"/>
+        <Choice value="school_uniform"/>
+        <Choice value="other"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+    <View><Header value="upper colour"/>
+      <Choices name="upper_colour" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="black"/>
+        <Choice value="white"/>
+        <Choice value="grey"/>
+        <Choice value="red"/>
+        <Choice value="maroon"/>
+        <Choice value="pink"/>
+        <Choice value="orange"/>
+        <Choice value="yellow"/>
+        <Choice value="golden"/>
+        <Choice value="green"/>
+        <Choice value="blue"/>
+        <Choice value="navy"/>
+        <Choice value="purple"/>
+        <Choice value="brown"/>
+        <Choice value="beige"/>
+        <Choice value="cream"/>
+        <Choice value="silver"/>
+        <Choice value="multicolour"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+    <View><Header value="lower garment"/>
+      <Choices name="lower_garment" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="saree"/>
+        <Choice value="salwar"/>
+        <Choice value="churidar"/>
+        <Choice value="dhoti"/>
+        <Choice value="lungi"/>
+        <Choice value="pyjama"/>
+        <Choice value="jeans"/>
+        <Choice value="trousers"/>
+        <Choice value="shorts"/>
+        <Choice value="skirt"/>
+        <Choice value="lehenga"/>
+        <Choice value="leggings"/>
+        <Choice value="other"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+    <View><Header value="lower colour"/>
+      <Choices name="lower_colour" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="black"/>
+        <Choice value="white"/>
+        <Choice value="grey"/>
+        <Choice value="red"/>
+        <Choice value="maroon"/>
+        <Choice value="pink"/>
+        <Choice value="orange"/>
+        <Choice value="yellow"/>
+        <Choice value="golden"/>
+        <Choice value="green"/>
+        <Choice value="blue"/>
+        <Choice value="navy"/>
+        <Choice value="purple"/>
+        <Choice value="brown"/>
+        <Choice value="beige"/>
+        <Choice value="cream"/>
+        <Choice value="silver"/>
+        <Choice value="multicolour"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+    <View><Header value="draped"/>
+      <Choices name="draped" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="dupatta"/>
+        <Choice value="shawl"/>
+        <Choice value="stole"/>
+        <Choice value="pallu_over_head"/>
+        <Choice value="none"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+    <View><Header value="draped colour"/>
+      <Choices name="draped_colour" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="black"/>
+        <Choice value="white"/>
+        <Choice value="grey"/>
+        <Choice value="red"/>
+        <Choice value="maroon"/>
+        <Choice value="pink"/>
+        <Choice value="orange"/>
+        <Choice value="yellow"/>
+        <Choice value="golden"/>
+        <Choice value="green"/>
+        <Choice value="blue"/>
+        <Choice value="navy"/>
+        <Choice value="purple"/>
+        <Choice value="brown"/>
+        <Choice value="beige"/>
+        <Choice value="cream"/>
+        <Choice value="silver"/>
+        <Choice value="multicolour"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+    <View><Header value="head"/>
+      <Choices name="head" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="turban"/>
+        <Choice value="cap"/>
+        <Choice value="helmet"/>
+        <Choice value="scarf_hijab"/>
+        <Choice value="pallu"/>
+        <Choice value="none"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+    <View><Header value="footwear"/>
+      <Choices name="footwear" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="chappals"/>
+        <Choice value="sandals"/>
+        <Choice value="kolhapuris"/>
+        <Choice value="juttis"/>
+        <Choice value="sports_shoes"/>
+        <Choice value="formal_shoes"/>
+        <Choice value="boots"/>
+        <Choice value="barefoot"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+    <View><Header value="carried"/>
+      <Choices name="carried" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="handbag"/>
+        <Choice value="backpack"/>
+        <Choice value="school_bag"/>
+        <Choice value="jhola_cloth_bag"/>
+        <Choice value="plastic_bag"/>
+        <Choice value="umbrella"/>
+        <Choice value="phone"/>
+        <Choice value="child"/>
+        <Choice value="none"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+    <View><Header value="pattern"/>
+      <Choices name="pattern" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="plain"/>
+        <Choice value="printed"/>
+        <Choice value="embroidered"/>
+        <Choice value="striped"/>
+        <Choice value="checked"/>
+        <Choice value="border_only"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+    <View><Header value="gender presentation"/>
+      <Choices name="gender_presentation" toName="image" choice="single" required="true" layout="inline">
+        <Choice value="man"/>
+        <Choice value="woman"/>
+        <Choice value="unclear"/>
+        <Choice value="unknown"/>
+      </Choices></View>
+  </View>
+  <Header value="Description – English"/>
+  <TextArea name="desc_en" toName="image" rows="2" maxSubmissions="1"/>
+  <Header value="Description – Hindi (Devanagari)"/>
+  <TextArea name="desc_hi" toName="image" rows="2" maxSubmissions="1"/>
+  <Header value="Description – Hindi (Roman letters)"/>
+  <TextArea name="desc_hi_rom" toName="image" rows="2" maxSubmissions="1"/>
+  <Header value="Description – Kannada (Kannada script)"/>
+  <TextArea name="desc_kn" toName="image" rows="2" maxSubmissions="1"/>
+  <Header value="Description – Kannada (Roman letters)"/>
+  <TextArea name="desc_kn_rom" toName="image" rows="2" maxSubmissions="1"/>
+</View>
