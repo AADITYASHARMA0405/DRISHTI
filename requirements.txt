@@ -8,6 +8,9 @@ pillow>=10.0
 tqdm>=4.66
 pytest>=8.0
 
+# Phase 2 data collection (scripts/extract_persons.py)
+opencv-python-headless>=4.9
+
 # Search and demo
 faiss-cpu>=1.8
 gradio>=4.0
