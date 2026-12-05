@@ -3,7 +3,7 @@
 *Updated after each phase. Technical details, exact commands and every number are in
 [`PHASE_REPORTS.md`](PHASE_REPORTS.md).*
 
-**Last updated:** 5 December 2026 – end of Phase 1 work (final Phase 1 training results still running).
+**Last updated:** 5 December 2026 – Phase 2 software done (Phase 1 final training results still running).
 
 ---
 
@@ -132,13 +132,33 @@ progress and resumed automatically.
 
 ---
 
-## What comes next
+## Phase 2 – Indic-PEDES, our own Indian dataset — ✅ software ready, ⏳ recording needs you
 
-**Phase 2 – Indic-PEDES, our own Indian dataset** (needs real-world work):
-cameras at 4–6 spots on ethnic / festival days with volunteers' consent, then cropping each person out of
-the video, blurring faces, labelling clothing and colours (two people label each image), and collecting real
-Hindi / Kannada descriptions from native speakers. The software for this (person cropping, face blurring,
-labelling setup) is the next thing built; the recording itself needs you, ethics approval and volunteers.
+**Goal:** a test set of real Indian people in Indian clothing, described in English, Hindi and Kannada –
+something no existing dataset has.
+
+What was built (branch `phase-2-dataset-tools`), all tested:
+1. **Video → person photos** (`scripts/extract_persons.py`): finds every person in a recorded video,
+   follows them as they walk, and saves 4 photos of each.
+2. **Automatic face hiding:** every face in every saved photo is pixelated (pixelation cannot be reversed,
+   unlike blur). Checked on real photos: faces hidden, clothing details untouched.
+3. **Labelling setup** for Label Studio (free labelling tool): for each photo the annotator picks the
+   volunteer's ID, clothing type (saree, kurta, dhoti, dupatta …), colours, footwear, carried items, and
+   writes witness-style descriptions in English, Hindi and Kannada.
+4. **Dataset builder** (`scripts/build_indic_pedes.py`): turns the labels into the same file format as
+   RSTPReid, so the existing training and testing code works on it unchanged; keeps test volunteers
+   completely separate from training volunteers; and measures **how much the two annotators agree**
+   (Cohen's kappa; target ≥ 0.6) so unclear labelling rules are caught early.
+5. **A step-by-step guide** ([`DATA_COLLECTION_GUIDE.md`](DATA_COLLECTION_GUIDE.md)): ethics approval and
+   consent, where to put cameras, why volunteers must not wear visible number badges, and how to run every
+   tool.
+
+**What only you can do:** get ethics approval, find volunteers and record on an ethnic / festival day,
+then label. Everything after the recording is automated.
+
+---
+
+## What comes next
 
 **Phase 3 – the full model:** a text encoder that understands Hindi and Kannada directly instead of
 translating, an image encoder adapted to Indian clothing (IndoFashion dataset), a clothing-attribute
