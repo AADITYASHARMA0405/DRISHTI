@@ -3,7 +3,7 @@
 *Updated after each phase. Technical details, exact commands and every number are in
 [`PHASE_REPORTS.md`](PHASE_REPORTS.md).*
 
-**Last updated:** 5 December 2026 – end of Phase 1 work (final Phase 1 training results still running).
+**Last updated:** 6 December 2026 – Phase 1 complete (all 6 training runs finished).
 
 ---
 
@@ -49,7 +49,7 @@ What was built:
 
 ---
 
-## Phase 1 – MVP (minimum viable product) ✅ code done, ⏳ final training results running
+## Phase 1 – MVP (minimum viable product) ✅ done
 
 **Goal:** prove the whole idea works end to end on a real dataset, and measure how much witness mistakes
 and Indian languages hurt.
@@ -75,20 +75,30 @@ sees in training.
 **What this means:** untrained CLIP is poor at this task, and three wrong details **halve** its accuracy.
 Vague words hurt least, wrong words hurt most.
 
-### 4. Training two models (running now)
+### 4. Training two models – final results (6 runs finished 6 Dec 2026)
 * **Baseline model:** standard training on correct descriptions.
 * **Robust model (our method):** during training it also sees descriptions with simulated witness mistakes,
-  starting easy (no mistakes) and getting harder, sometimes hides details on purpose, and uses a loss that
-  forgives descriptions with more errors.
-* Each is trained **3 times with different random seeds** (6 runs total, ~2 h each) so the results are
-  trustworthy, not luck.
-* **Progress so far:** the first baseline already reaches **43.1% Rank-1** on validation people after
-  3 rounds (epochs) of training – three times the untrained 14.2%.
-* **Open question:** published methods reach about **60%** on this dataset. Ours peaks early and then gets
-  slightly worse (it starts memorising the training people). We keep the settings identical for all six
-  runs so the baseline-vs-robust comparison is fair, and we will close this gap in Phase 3 (see below).
+  starting easy and getting harder, sometimes hides details on purpose, and uses a loss that forgives
+  descriptions with more errors.
+* Each was trained **3 times with different random seeds**; numbers are the average of the three.
 
-### 5. Hindi and Kannada (done; scores per model come with the training results)
+| Description given to the search | Untrained CLIP | Baseline | Robust (ours) |
+|---|---|---|---|
+| Correct description | 14.2 | **59.4** | 57.2 |
+| 3 wrong details | 7.1 | 25.4 | **30.6** |
+| 3 details left out | 8.7 | 27.3 | **30.9** |
+| 3 vague details | 11.9 | 46.8 | 47.2 |
+| Severe mix of mistakes | 8.4 | 29.1 | **33.3** |
+
+**What this means:**
+* Training works: the baseline reaches **59.4%**, matching the ~60% published for this dataset.
+* Witness mistakes hurt a lot: 3 wrong details cut the baseline from 59% to 25%.
+* **Our robust model keeps more of its accuracy under every kind of mistake** (all 12 test sets), up to
+  **+5 points** with 3 wrong details – but it is **2 points worse on correct descriptions** and less
+  consistent between runs. Fixing that is the first task of Phase 3.
+* The demo finds the top 10 matches in about **10 milliseconds** per search.
+
+### 5. Hindi and Kannada (done)
 * All 2,000 test descriptions were machine-translated into **Hindi** and **Kannada**, in their own scripts
   and in **Roman letters** (how people type on phones) – 8 new test sets.
 * The planned translator (IndicTrans2) needs a licence approval on Hugging Face, so we used Meta's
@@ -105,6 +115,8 @@ Vague words hurt least, wrong words hurt most.
   *saree → "dressed in red"*, even *trousers → "panties"*.
   This is strong evidence for the paper that "just translate it" is not good enough for India, and it
   motivates our own multilingual text encoder in Phase 3.
+* **Search scores:** translated Hindi queries reach 52.8% and Kannada 49.8% (English: 59.4%). Without
+  translation every model scores about 1% – CLIP cannot read Indian scripts at all.
 * Typing in Roman letters costs almost nothing extra: 91% of Hindi descriptions come back identical.
 
 ### 6. Making 15-hour training runs survive a laptop
@@ -123,11 +135,12 @@ progress and resumed automatically.
 ### Phase 1 checklist (from the MVP specification)
 | # | Requirement | Status |
 |---|---|---|
-| AC1 | Baseline trained and evaluated | ⏳ training (seed 1 of 3) |
+| AC1 | Baseline trained and evaluated (near published ~60%) | ✅ 59.4% |
 | AC2 | Frozen, reproducible witness-mistake test sets | ✅ |
-| AC3 / AC4 | Robust model beats baseline on mistaken descriptions, without losing on correct ones | ⏳ needs the 6 runs |
-| AC5 | Hindi / Kannada queries work through the pipeline | ✅ sets + translation analysis; scores pending |
-| AC6 | Demo answers a query fast on the real gallery | ⏳ timed after the first run |
+| AC3 | Measure how much mistakes hurt the baseline | ✅ 59.4 → 25.4 |
+| AC4 | Robust model holds up better, without losing on correct descriptions | ◐ holds up better everywhere; −2.2 on correct ones |
+| AC5 | Hindi / Kannada queries work through the pipeline | ✅ |
+| AC6 | Demo answers a query fast on the real gallery | ✅ 10 ms |
 | AC7 | Anyone can reproduce it from a fresh download | ✅ |
 
 ---

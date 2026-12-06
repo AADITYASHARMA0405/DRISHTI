@@ -119,7 +119,7 @@ application.
 | FAISS CPU, not FAISS GPU | Gallery searches take milliseconds on CPU; FAISS GPU has no Windows pip package |
 
 ### Still open for Phase 1
-1. Obtain CUHK-PEDES (Dia), then run the MVP workflow in README section 3.
+1. Optional: obtain CUHK-PEDES and rerun the same workflow on it (RSTPReid results below are complete).
 2. Optional: accept the IndicTrans2 licence on Hugging Face and log in, then rerun
    `scripts/make_indic_queries.py --translator indictrans2` to compare it with the NLLB-200 sets used now.
 3. Show the demo to the faculty guide (MVP sign-off).
@@ -215,11 +215,48 @@ same checksum `cfa305ad54858e86`, zero-shot evaluation gives the same numbers (R
 full test suite passes there on CPU (**35 passed**; 37 min on battery, almost all of it the end-to-end smoke
 test). **Done.**
 
-### Runs (in progress)
-`scripts/run_phase1.sh 1 2 3`: baseline and robust model × seeds 1–3 on the RTX 4050 (batch 64, gradient
-checkpointing, ≈ 1.47 s/step, 578 steps/epoch, 10 epochs ≈ 2.5 h per run), each followed by evaluation on
-the clean set and all 12 noisy sets. Results go to `outputs/results_rstpreid.csv` and
-`outputs/summary_rstpreid.md`.
+### Results – 6 runs (baseline and robust × seeds 1–3), finished 6 Dec 2026
+`scripts/run_phase1.sh 1 2 3` on the RTX 4050 (batch 64, gradient checkpointing, 578 steps/epoch, 10 epochs,
+≈ 1 h 50 min per run once nothing else used the RAM). Test split, Rank-1, mean ± std over 3 seeds
+(full table with every severity: `outputs/summary_rstpreid.md`).
 
-Baseline seed 1 so far (validation split, clean queries): epoch 1 R1 34.0 / mAP 27.9, epoch 2 R1 41.3 /
-mAP 33.6 (zero-shot: 14.15 R1 on test). Resumes from epoch 2 on the next launch.
+| Query set | Zero-shot CLIP | Baseline | Robust | Δ (robust − baseline) |
+|---|---|---|---|---|
+| clean | 14.15 | **59.37 ± 0.58** | 57.18 ± 1.94 | −2.2 |
+| commission s1 / s3 | 11.20 / 7.05 | 45.87 / 25.35 | 46.23 / **30.57** | +0.4 / **+5.2** |
+| omission s1 / s3 | 12.50 / 8.65 | 48.42 / 27.30 | 48.48 / **30.90** | +0.1 / **+3.6** |
+| vagueness s1 / s3 | 14.10 / 11.90 | 55.15 / 46.80 | 54.03 / 47.22 | −1.1 / +0.4 |
+| mixed s1 / s3 | 12.40 / 8.40 | 47.98 / 29.07 | 48.77 / **33.30** | +0.8 / **+4.2** |
+
+Retention (noisy R1 / clean R1) is higher for the robust model on **all 12** noisy sets, e.g. commission s3
+0.535 vs 0.427, mixed s3 0.582 vs 0.490. The robust model's variance across seeds is larger (seed 1 was
+clearly weaker: clean 55.1, commission s3 24.7; seeds 2–3: 57.5 / 59.0 clean, 32.6 / 34.5 commission s3).
+
+Hindi / Kannada (translate-then-search, NLLB-200), Rank-1:
+
+| Set | Zero-shot CLIP | Baseline | Robust |
+|---|---|---|---|
+| hi / hi_rom (no translation) | 0.55 / 0.65 | 0.43 / 1.05 | 0.53 / 1.67 |
+| hi_t2s / hi_rom_t2s | 13.50 / 13.75 | 52.82 / 52.93 | 52.73 / 52.67 |
+| kn_t2s / kn_rom_t2s | 12.10 / 12.05 | 49.80 / 48.57 | 49.13 / 48.25 |
+
+Translate-then-search keeps ≈ 89 % (Hindi) and ≈ 84 % (Kannada) of the English Rank-1; untranslated Indic text
+is at chance for every model (CLIP's tokenizer is English-only).
+
+Demo timing (AC6): robust seed 3, 1,000-image gallery on the RTX 4050, top-10 search including text encoding:
+**median 10 ms, worst 20 ms per query** (translation adds NLLB time for Hindi/Kannada input).
+
+### Phase 1 acceptance – final
+| AC | Requirement | Result |
+|---|---|---|
+| AC1 | Baseline within 2 points of published (IRRA 60.20) | **Met** – 59.37 ± 0.58 |
+| AC2 | Frozen, reproducible noisy sets | **Met** |
+| AC3 | Baseline's clean → noisy drop measured | **Met** – 59.4 → 25.4 (commission s3) |
+| AC4 | Robust drop smaller at every severity; clean R1 within 1 point | **Partly** – smaller drop on all 12 sets, but clean −2.2 (> 1 point) |
+| AC5 | Hindi / Kannada / romanized queries via translate-then-search | **Met** |
+| AC6 | Demo top-10 under 1 s | **Met** – 10 ms median |
+| AC7 | Reproducible from a fresh clone | **Met** |
+
+**Open item for Phase 3:** close the 2.2-point clean gap of the robust model (always pair each noisy caption
+with its clean version, lower the final noise ratio from 0.5, or select the checkpoint on a mix of clean and
+noisy validation queries) and reduce its seed variance.
