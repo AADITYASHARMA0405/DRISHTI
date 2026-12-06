@@ -105,6 +105,7 @@ def main(argv=None) -> dict:
 
     logger = RunLogger(out, cfg)
     pause_on_battery = bool(tc.get("pause_on_battery", True))
+    anchor = float(cfg["loss"].get("clean_anchor", 0.0)) > 0
     with KeepAwake(keep_display_on=bool(tc.get("keep_display_on", True))):
         for epoch in range(start_epoch, tc["epochs"]):
             ratio = noise_ratio_for_epoch(epoch, cfg)
@@ -121,7 +122,9 @@ def main(argv=None) -> dict:
                 with torch.autocast(device_type=device.type, enabled=use_amp):
                     img = model.encode_image(batch["image"])
                     txt = model.encode_text(batch["text"])
-                loss, parts = total_loss(model, batch, img.float(), txt.float(), cfg)
+                    txt_clean = model.encode_text(batch["clean"]) if anchor else None
+                loss, parts = total_loss(model, batch, img.float(), txt.float(), cfg,
+                                         None if txt_clean is None else txt_clean.float())
                 scaler.scale(loss / accum).backward()
                 if (it + 1) % accum == 0:
                     scaler.step(opt)

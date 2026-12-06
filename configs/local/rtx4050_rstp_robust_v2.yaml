@@ -1,0 +1,7 @@
+# Phase 3 robust model v2 on RSTPReid: v1 (masking + soft-margin triplet + curriculum) plus a clean anchor,
+# an extra SDM term on every pair's uncorrupted caption, to remove v1's 2.2-point loss on correct queries.
+base: rtx4050_rstp_robust.yaml
+run_name: rstp_robust_v2
+
+loss:
+  clean_anchor: 1.0

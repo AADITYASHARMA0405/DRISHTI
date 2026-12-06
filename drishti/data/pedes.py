@@ -93,6 +93,7 @@ class PedesTrain(Dataset):
 
     def __getitem__(self, i: int) -> dict:
         path, pid, cap = self.items[i]
+        clean = cap
         img = self.tf(Image.open(self.root / path).convert("RGB"))
         rng = random.Random(f"{self.seed}-{self.epoch}-{i}")
         k, A = 0, None
@@ -104,12 +105,13 @@ class PedesTrain(Dataset):
             cap, k, A = r.text, r.k, r.A
         if A is None:
             A = len(self.sim.parse(cap)[1])
-        return {"image": img, "text": cap, "pid": pid, "k": k, "A": A}
+        return {"image": img, "text": cap, "clean": clean, "pid": pid, "k": k, "A": A}
 
 
 def collate_train(batch: list[dict]) -> dict:
     return {"image": torch.stack([b["image"] for b in batch]),
             "text": [b["text"] for b in batch],
+            "clean": [b["clean"] for b in batch],
             "pid": torch.tensor([b["pid"] for b in batch]),
             "k": torch.tensor([b["k"] for b in batch], dtype=torch.float),
             "A": torch.tensor([b["A"] for b in batch], dtype=torch.float)}

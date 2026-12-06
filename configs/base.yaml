@@ -36,6 +36,7 @@ loss:
   sdm: 1.0            # Similarity Distribution Matching weight
   robust_triplet: 0.0 # lambda_1 for the noise-robust soft-margin triplet loss
   margin: 0.2         # m_0, shrunk per sample by (1 - k/A)
+  clean_anchor: 0.0   # v2: weight of an extra SDM term on each pair's uncorrupted caption
 
 noise:                # curriculum of witness errors during training
   enabled: false

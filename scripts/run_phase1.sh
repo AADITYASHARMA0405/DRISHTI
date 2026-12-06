@@ -4,6 +4,7 @@
 #
 #   bash scripts/run_phase1.sh 1          # one seed
 #   bash scripts/run_phase1.sh 1 2 3      # all three seeds
+#   MODELS=robust_v2 bash scripts/run_phase1.sh 1 2 3   # other configs/local/rtx4050_rstp_<model>.yaml
 #
 # Safe to re-run at any time: finished runs are skipped and interrupted runs continue from their last
 # completed epoch (train.py --resume). Runs offline from the Hugging Face cache, so download CLIP once first
@@ -18,7 +19,7 @@ INDIC_RESULTS=outputs/results_rstpreid_indic.csv
 mkdir -p outputs/logs
 
 for SEED in "$@"; do
-  for MODEL in baseline robust; do
+  for MODEL in ${MODELS:-baseline robust}; do
     RUN=rstp_${MODEL}_seed${SEED}
     CFG=configs/local/rtx4050_rstp_${MODEL}.yaml
     if [ ! -f "outputs/${RUN}/.done" ]; then

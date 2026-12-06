@@ -3,6 +3,8 @@
 sdm_loss              : Similarity Distribution Matching (Jiang & Ye, IRRA, CVPR 2023).
 robust_triplet_loss   : hardest-negative triplet loss whose margin shrinks with the number of
                         corrupted attributes:  m_i = m0 * (1 - k_i / A_i).
+clean anchor (v2)     : an extra SDM term on the uncorrupted caption of every training pair, so the clean
+                        objective is exactly the baseline's while the noisy captions are learned on top.
 """
 from __future__ import annotations
 
@@ -43,7 +45,8 @@ def robust_triplet_loss(img: torch.Tensor, txt: torch.Tensor, pid: torch.Tensor,
     return loss.sum() / valid.sum().clamp(min=1.0)
 
 
-def total_loss(model, batch: dict, img: torch.Tensor, txt: torch.Tensor, cfg: dict) -> tuple[torch.Tensor, dict]:
+def total_loss(model, batch: dict, img: torch.Tensor, txt: torch.Tensor, cfg: dict,
+               txt_clean: torch.Tensor | None = None) -> tuple[torch.Tensor, dict]:
     lc = cfg["loss"]
     parts = {"sdm": sdm_loss(img, txt, batch["pid"], model.scale)}
     loss = float(lc.get("sdm", 1.0)) * parts["sdm"]
@@ -51,4 +54,9 @@ def total_loss(model, batch: dict, img: torch.Tensor, txt: torch.Tensor, cfg: di
         parts["robust_triplet"] = robust_triplet_loss(img, txt, batch["pid"], batch["k"], batch["A"],
                                                       float(lc.get("margin", 0.2)))
         loss = loss + float(lc["robust_triplet"]) * parts["robust_triplet"]
+    if float(lc.get("clean_anchor", 0.0)) > 0:
+        if txt_clean is None:
+            raise ValueError("loss.clean_anchor > 0 needs the clean caption features")
+        parts["clean_sdm"] = sdm_loss(img, txt_clean, batch["pid"], model.scale)
+        loss = loss + float(lc["clean_anchor"]) * parts["clean_sdm"]
     return loss, {k: float(v.detach()) for k, v in parts.items()}

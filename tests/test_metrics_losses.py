@@ -49,3 +49,21 @@ def test_robust_ignores_same_person_negatives():
     pid = torch.tensor([0, 0, 0, 0])      # no negatives at all
     loss = robust_triplet_loss(img, img, pid, torch.zeros(4), torch.ones(4))
     assert loss == 0
+
+
+def test_clean_anchor_adds_sdm_on_clean_captions():
+    import pytest
+    from drishti.models.losses import total_loss
+
+    class M:
+        scale = torch.tensor(50.0)
+    img, noisy, clean = _feats(), _feats(seed=1), _feats(seed=2)
+    batch = {"pid": torch.arange(8)}
+    cfg = {"loss": {"sdm": 1.0, "robust_triplet": 0.0, "clean_anchor": 0.5}}
+    loss, parts = total_loss(M, batch, img, noisy, cfg, txt_clean=clean)
+    assert parts["clean_sdm"] == pytest.approx(float(sdm_loss(img, clean, batch["pid"], M.scale)))
+    assert float(loss) == pytest.approx(parts["sdm"] + 0.5 * parts["clean_sdm"], rel=1e-5)
+    with pytest.raises(ValueError):
+        total_loss(M, batch, img, noisy, cfg)
+    off, p_off = total_loss(M, batch, img, noisy, {"loss": {"sdm": 1.0}})   # default: unchanged v1 loss
+    assert "clean_sdm" not in p_off and float(off) == pytest.approx(parts["sdm"])

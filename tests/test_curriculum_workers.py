@@ -33,3 +33,21 @@ def test_noise_ratio_reaches_workers(tmp_path, persistent):
     assert _fraction(dl) == 0.0
     ds.set_epoch(1, 1.0)
     assert _fraction(dl) > 0.95
+
+
+def test_dataset_keeps_the_uncorrupted_caption(tmp_path):
+    data = make(tmp_path / "toy", persons=5, seed=0)
+    cfg = load_config(ROOT / "configs" / "smoke_toy.yaml",
+                      [f"data.json={data.as_posix()}", f"data.image_root={(tmp_path / 'toy' / 'imgs').as_posix()}"])
+    ds = PedesTrain(cfg, seed=0)
+    ds.set_epoch(1, 1.0)
+    items = [ds[i] for i in range(len(ds))]
+    assert all(it["clean"] == ds.items[i][2] for i, it in enumerate(items))
+    assert any(it["text"] != it["clean"] for it in items)
+    assert collate_train(items[:4])["clean"] == [it["clean"] for it in items[:4]]
+
+
+def test_v2_config_inherits_v1_and_turns_on_the_anchor():
+    cfg = load_config(ROOT / "configs" / "local" / "rtx4050_rstp_robust_v2.yaml")
+    assert cfg["loss"]["clean_anchor"] == 1.0 and cfg["loss"]["robust_triplet"] == 1.0
+    assert cfg["noise"]["enabled"] and cfg["masking"]["prob"] == 0.15 and cfg["run_name"] == "rstp_robust_v2"
