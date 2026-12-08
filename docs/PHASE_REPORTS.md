@@ -260,3 +260,41 @@ Demo timing (AC6): robust seed 3, 1,000-image gallery on the RTX 4050, top-10 se
 **Open item for Phase 3:** close the 2.2-point clean gap of the robust model (always pair each noisy caption
 with its clean version, lower the final noise ratio from 0.5, or select the checkpoint on a mix of clean and
 noisy validation queries) and reduce its seed variance.
+
+---
+
+## Phase 3 – Full model, step 1: closing the robust model's clean gap (branch `phase-3-model`)
+
+### Robust v2 – clean anchor (3 seeds)
+`configs/local/rtx4050_rstp_robust_v2.yaml`: v1 plus `loss.clean_anchor: 1.0`, an extra SDM term on every
+pair's uncorrupted caption (`drishti/models/losses.py`), so the clean objective is the baseline's and the
+noisy captions are learned on top. Run with `MODELS=robust_v2 bash scripts/run_phase1.sh 1 2 3`.
+
+Result: clean R1 57.58 ± 0.36 (v1 57.18 ± 1.94, baseline 59.37 ± 0.58). The anchor makes the robust model
+far more stable across seeds but does **not** close the clean gap, so "too few clean captions late in the
+curriculum" was not the main cause. Noisy-set gains are unchanged (commission s3 29.48, mixed s3 32.83).
+
+### Weight interpolation (no extra training)
+`scripts/interpolate_weights.py` averages two checkpoints: θ = (1 − α)·θ_baseline + α·θ_robust-v2, same
+seed, α = 0.5 fixed in advance (WiSE-FT style). `scripts/run_interp.sh` builds and evaluates them.
+
+| Query set (R1, 3 seeds) | Baseline | Robust v2 | **Interp α=0.5** | Control: baseline soup |
+|---|---|---|---|---|
+| clean | 59.37 ± 0.58 | 57.58 ± 0.36 | **61.50 ± 0.23** | 62.78 |
+| commission s1 / s3 | 45.87 / 25.35 | 47.08 / 29.48 | **49.55 / 29.45** | – / 26.63 |
+| omission s1 / s3 | 48.42 / 27.30 | 48.98 / 30.97 | **52.57 / 31.78** | – / 29.90 |
+| vagueness s1 / s3 | 55.15 / 46.80 | 54.28 / 47.02 | **58.60 / 50.47** | – / 49.45 |
+| mixed s1 / s3 | 47.98 / 29.07 | 48.78 / 32.83 | **51.67 / 33.27** | – / 32.22 |
+| hi_t2s / kn_t2s | 52.82 / 49.80 | 51.80 / 48.38 | **55.45 / 53.02** | – |
+
+* The interpolated model beats the baseline on **every** set (clean +2.1, all 12 noisy sets, Hindi +2.6,
+  Kannada +3.2), with the size and speed of a single model. **AC4 is met** by this model.
+* **Control (honest attribution):** averaging two *baseline* seeds (pairs 1+2, 2+3, 3+1) – same training
+  compute – also helps a lot: clean 62.78, commission s3 26.63. So most of the clean gain comes from
+  averaging itself. The robust ingredient adds +2.8 (commission s3), +1.9 (omission s3), +1.0 (mixed s3),
+  +1.0 (vagueness s3) over the baseline soup and costs 1.3 on clean. Both numbers go in the paper.
+* α sweep on seed 1 (side check, not used for selection): α 0.3 / 0.5 / 0.7 → clean 62.15 / 61.55 / 61.40,
+  commission s3 28.5 / 30.7 / 31.45, mixed s3 32.4 / 33.85 / 35.0 – a smooth trade-off knob.
+
+**Next in Phase 3:** a text encoder that reads Hindi and Kannada directly (distil a multilingual encoder into
+CLIP's text space), Indian-attire adaptation (IndoFashion), and an attribute head.

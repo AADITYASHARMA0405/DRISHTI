@@ -3,7 +3,7 @@
 *Updated after each phase. Technical details, exact commands and every number are in
 [`PHASE_REPORTS.md`](PHASE_REPORTS.md).*
 
-**Last updated:** 6 December 2026 – Phase 1 complete (all 6 training runs finished).
+**Last updated:** 8 December 2026 – Phase 3 step 1 done (robust model now beats the baseline everywhere).
 
 ---
 
@@ -138,12 +138,38 @@ progress and resumed automatically.
 | AC1 | Baseline trained and evaluated (near published ~60%) | ✅ 59.4% |
 | AC2 | Frozen, reproducible witness-mistake test sets | ✅ |
 | AC3 | Measure how much mistakes hurt the baseline | ✅ 59.4 → 25.4 |
-| AC4 | Robust model holds up better, without losing on correct descriptions | ◐ holds up better everywhere; −2.2 on correct ones |
+| AC4 | Robust model holds up better, without losing on correct descriptions | ◐ in Phase 1 (−2.2 on correct); ✅ met in Phase 3 by the averaged model |
 | AC5 | Hindi / Kannada queries work through the pipeline | ✅ |
 | AC6 | Demo answers a query fast on the real gallery | ✅ 10 ms |
 | AC7 | Anyone can reproduce it from a fresh download | ✅ |
 
 ---
+
+## Phase 3 – the full model — ⏳ step 1 done
+
+**Step 1 goal:** make the robust model as good as the baseline on *correct* descriptions while keeping its
+advantage on mistaken ones (the one Phase 1 requirement only partly met).
+
+**Try 1 – "clean anchor" (3 new training runs):** the robust model also learns from the original, correct
+description of every photo. Result: much more consistent between runs, but still 1.8 points behind on
+correct descriptions. Useful finding, not the fix.
+
+**Try 2 – average the two models (no extra training):** take the baseline and the robust model and average
+their internal weights 50/50. The result is one model, same size and speed, that is **better than the
+baseline on everything**:
+
+| Description | Baseline | Averaged model |
+|---|---|---|
+| Correct | 59.4 | **61.5** |
+| 3 wrong details | 25.4 | **29.5** |
+| 3 details left out | 27.3 | **31.8** |
+| Severe mix of mistakes | 29.1 | **33.3** |
+| Hindi / Kannada (translated) | 52.8 / 49.8 | **55.5 / 53.0** |
+
+**Honest check:** averaging two *baseline* models (no robust training) also helps – it is even slightly
+better on correct descriptions (62.8) – but it is clearly worse on mistaken ones (26.6 with 3 wrong details).
+So: averaging gives the general boost, and our robust training adds the extra tolerance of witness
+mistakes. Both facts go into the paper.
 
 ## What comes next
 
@@ -153,8 +179,8 @@ the video, blurring faces, labelling clothing and colours (two people label each
 Hindi / Kannada descriptions from native speakers. The software for this (person cropping, face blurring,
 labelling setup) is the next thing built; the recording itself needs you, ethics approval and volunteers.
 
-**Phase 3 – the full model:** a text encoder that understands Hindi and Kannada directly instead of
+**Phase 3 – remaining steps:** a text encoder that understands Hindi and Kannada directly instead of
 translating, an image encoder adapted to Indian clothing (IndoFashion dataset), a clothing-attribute
-matching part, and closing the gap to the published ~60% Rank-1.
+matching part.
 
 **Later phases:** video (4), paper-quality experiments and comparisons (5), writing and submission (6).
