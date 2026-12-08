@@ -35,12 +35,19 @@ def main(argv=None) -> list[dict]:
     ap.add_argument("--results", default="outputs/results.csv")
     ap.add_argument("--run", default=None, help="name for this model in results.csv")
     ap.add_argument("--save-gallery", default=None, help="save gallery features to .npz for the demo")
+    ap.add_argument("--student", default=None,
+                    help="multilingual text encoder (train_multilingual.py) for the queries; images still use --checkpoint")
     ap.add_argument("--opts", nargs="*", default=[])
     args = ap.parse_args(argv)
 
     cfg = load_config(args.config, args.opts)
     device = get_device()
     model = load_model(args.checkpoint, cfg, device)
+    if args.student:
+        from drishti.models.multilingual import load_student
+        qmodel = load_student(args.student, device)
+    else:
+        qmodel = model
     run = args.run or (Path(args.checkpoint).parent.name if args.checkpoint else f"{cfg['run_name']}_zeroshot")
 
     gallery, clean = gallery_and_queries(load_records(cfg["data"]["json"], args.split))
@@ -59,9 +66,9 @@ def main(argv=None) -> list[dict]:
 
     rows = []
     for qs in sets:
-        m = evaluate_queries(model, qs["queries"], g_feats, g_pids, device)
+        m = evaluate_queries(qmodel, qs["queries"], g_feats, g_pids, device)
         row = {"time": datetime.now().isoformat(timespec="seconds"), "run": run,
-               "checkpoint": args.checkpoint or "zero-shot", "seed": cfg.get("seed"),
+               "checkpoint": args.student or args.checkpoint or "zero-shot", "seed": cfg.get("seed"),
                "query_set": qs["name"], "language": qs.get("language", "en"),
                **{k: round(v, 2) if isinstance(v, float) else v for k, v in m.items()}}
         rows.append(row)
