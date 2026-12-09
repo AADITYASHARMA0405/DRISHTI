@@ -1,4 +1,4 @@
-# DRISHTI – live demo script (about 6 minutes)
+# DRISHTI – live demo script (about 7 minutes)
 
 ## Before the examiners arrive (5 minutes)
 1. Plug in the charger. Close Docker, OneDrive, and other heavy apps.
@@ -54,12 +54,26 @@ blue down coat riding a yellow bike"* and press Enter. (No ✓ here – the syst
   closest match, which is correct behaviour. If asked: *"There are no kurtas in this public dataset; Indian
   clothing is exactly why we are building Indic-PEDES."*
 
-## 6. Close, on the website (30 seconds)
+## 6. Real CCTV footage (1 minute) – "what if the person is not in your dataset?"
+* Open the **Search your own footage** tab and press **Load sample CCTV clips** (instant: 227 people from
+  three public CCTV-style videos – a shopping street, a street at night seen from above, a railway station).
+  > "In real use the police load their own footage. DRISHTI finds every person, follows them through the
+  > video, pixelates faces, and makes them searchable. Nothing about this footage was used in training."
+* Type *"A man in a green hoodie with a yellow bag across his body and blue jeans"* → he is **#1**, with the
+  clip and the time he was seen. Then in **Hindi**: *हरे रंग की हुडी, नीली जींस और पीले बैग वाला आदमी* → **#1**.
+  Other good ones: *"a woman in a light blue jacket carrying a black handbag"*, *"a man wearing an orange
+  sweater and dark trousers"*.
+* To show an upload live, drag in any video or photo and press **Index uploaded footage** (about 1 second
+  per second of video). A 20-second clip takes about 20 seconds.
+* If asked how well it works: *"On 12 witness-style descriptions of people in these clips, the right person
+  came first 11 times, including Hindi, Kannada and a description with a wrong detail."*
+
+## 7. Close, on the website (30 seconds)
 Switch back to the website and scroll to **The evidence** (bars) and **An honest check**.
 > "Results are a shortlist for a human to check, never an identification. We also report our control:
 > averaging two standard models helps on correct descriptions but not on mistaken ones – the mistake training
 > is what adds the tolerance. Next: our own Indian dataset, Indic-PEDES – the tools are ready, recording
-> needs ethics approval – and searching video."
+> needs ethics approval – and live camera streams."
 
 ## Numbers to remember
 | | Baseline | DRISHTI (ours) |
@@ -70,6 +84,8 @@ Switch back to the website and scroll to **The evidence** (bars) and **An honest
 | Hindi / Kannada (baseline translates; ours reads directly) | 52.8% / 49.8% | **62.4% / 58.4%** |
 | Hindi / Kannada in English letters | 52.9% / 48.6% | **61.6% / 56.4%** |
 | Search time | – | tens of ms for 1,000 images; translation adds ~3 s for the baseline |
+| Real CCTV clips (12 descriptions, 227 people) | – | right person **#1 in 11 of 12** |
+| Indexing new video | – | about real time (20 s clip → 20 s) |
 
 ## If something goes wrong
 * **The demo never opens:** wait 2 minutes, then go to http://127.0.0.1:7860. If the black window shows an
@@ -77,4 +93,5 @@ Switch back to the website and scroll to **The evidence** (bars) and **An honest
 * **The demo will not start at all:** present from the website – its mistake and language chapters show
   the final models' real results for a test example, with the same numbers.
 * **Window closed / browser closed:** double-click `start_demo.bat` again.
+* **"Load sample CCTV clips" says no clips:** the videos live in `D:\ANN\test_footage`; upload any video instead.
 * **Hindi/Kannada takes ~3 s:** that is the *baseline's* translation step; DRISHTI's own time is shown separately.

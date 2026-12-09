@@ -109,9 +109,9 @@ def theme():
     return t.set(**v, **{k + "_dark": val for k, val in v.items() if k + "_dark" in ok})
 
 
-def card(path: str, hit: bool, w: int = 128, h: int = 320) -> Image.Image:
+def card(path, hit: bool, w: int = 128, h: int = 320) -> Image.Image:
     """Whole person (no cropping) on a fixed-size card; the correct person gets a cream frame."""
-    im = Image.open(path).convert("RGB")
+    im = (path if isinstance(path, Image.Image) else Image.open(path)).convert("RGB")
     im = ImageOps.contain(im, (w - 12, h - 12))
     out = Image.new("RGB", (w, h), (239, 228, 207) if hit else (23, 21, 18))
     inner = Image.new("RGB", (w - 8, h - 8), (11, 10, 9))

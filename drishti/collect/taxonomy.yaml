@@ -1,0 +1,24 @@
+# Attribute labels for Indic-PEDES (Phase 2). Single source of truth: the Label Studio config
+# (scripts/make_label_config.py) and the agreement check (drishti/collect/agreement.py) both read this file.
+# Each attribute is one choice per person image; "unknown" = not visible / cannot tell.
+
+colours: [black, white, grey, red, maroon, pink, orange, yellow, golden, green, blue, navy, purple,
+          brown, beige, cream, silver, multicolour]
+
+attributes:
+  upper_garment: [saree, kurta, kurti, salwar_kameez_top, blouse, shirt, t_shirt, jacket, sweater,
+                  hoodie, coat, sherwani, lehenga_choli, dress, school_uniform, other]
+  upper_colour: colours
+  lower_garment: [saree, salwar, churidar, dhoti, lungi, pyjama, jeans, trousers, shorts, skirt,
+                  lehenga, leggings, other]
+  lower_colour: colours
+  draped: [dupatta, shawl, stole, pallu_over_head, none]
+  draped_colour: colours
+  head: [turban, cap, helmet, scarf_hijab, pallu, none]
+  footwear: [chappals, sandals, kolhapuris, juttis, sports_shoes, formal_shoes, boots, barefoot]
+  carried: [handbag, backpack, school_bag, jhola_cloth_bag, plastic_bag, umbrella, phone, child, none]
+  pattern: [plain, printed, embroidered, striped, checked, border_only]
+  gender_presentation: [man, woman, unclear]
+
+# Witness descriptions collected per image (free text). Romanized = Hindi/Kannada typed in Roman letters.
+description_languages: [en, hi, hi_rom, kn, kn_rom]
