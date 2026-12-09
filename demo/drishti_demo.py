@@ -33,6 +33,7 @@ from drishti.lang import LANGUAGES, QueryNormaliser  # noqa: E402
 from drishti.models import load_model  # noqa: E402
 from drishti.noise import WitnessNoiseSimulator  # noqa: E402
 from drishti.utils import get_device  # noqa: E402
+from demo.theme import HEADER, card, css, theme  # noqa: E402
 
 CFG = "configs/local/rtx4050_rstp_robust_v2.yaml"
 OURS = "outputs/rstp_interp05_seed1"      # averaged baseline + robust model (Phase 3)
@@ -66,7 +67,7 @@ def results(m: Model, scores, idx, pid):
         if hit and first is None:
             first = r + 1
         if r < K:
-            out.append((m.searcher.image_path(int(i)), f"#{r + 1}  {'✓ correct person' if hit else ''}  ({s:.2f})"))
+            out.append((card(m.searcher.image_path(int(i)), hit), f"#{r + 1} ✓" if hit else f"#{r + 1}"))
     return out, first
 
 
@@ -134,13 +135,12 @@ def main() -> None:
             lines.append(f"**English translation (used by the baseline):** {en}  ·  translation {1000 * t_tr:.0f} ms")
         lines.append(f"DRISHTI {how} · search {1000 * t_ours:.0f} ms over {len(ours.searcher)} images")
         if pid is not None:
-            lines.append(f"**Rank of the correct person** – DRISHTI: **#{r_o}** · Baseline: **#{r_b}**")
+            lines.append(f"**Rank of the correct person** – DRISHTI: **#{r_o}** · Baseline: **#{r_b}** "
+                         "(cream frame = correct person)")
         return "  \n".join(lines + notes), res_o, res_b, used
 
     with gr.Blocks(title="DRISHTI person search") as ui:
-        gr.Markdown("## DRISHTI – witness-robust multilingual person search\n"
-                    "Describe the person as a witness remembers them, in English, Hindi or Kannada. "
-                    "Results are a shortlist for human review, not an identification. Faces are never used.")
+        gr.HTML(HEADER)
         pid, idx = gr.State(None), gr.State(None)
         with gr.Row():
             text = gr.Textbox(label="Witness description (press Enter to search)", lines=2, scale=4)
@@ -151,9 +151,11 @@ def main() -> None:
             mistake = gr.Radio(list(MISTAKES), value="None", label="Witness mistakes (English)")
             severity = gr.Slider(1, 3, value=2, step=1, label="How many mistakes")
         btn = gr.Button("Search", variant="primary")
-        info = gr.Markdown()
-        g_ours = gr.Gallery(label="DRISHTI (ours) – top 10", columns=10, height=300)
-        g_base = gr.Gallery(label="Baseline – top 10", columns=10, height=300)
+        info = gr.Markdown(elem_classes="info")
+        g_ours = gr.Gallery(label="DRISHTI (ours) – top 10", columns=10, rows=1, height="auto", object_fit="contain",
+                            elem_classes="results", allow_preview=True)
+        g_base = gr.Gallery(label="Baseline – top 10", columns=10, rows=1, height="auto", object_fit="contain",
+                            elem_classes="results", allow_preview=True)
         used = gr.Textbox(visible=False)
 
         ex.click(pick, [lang], [text, idx, pid]).then(
@@ -162,7 +164,8 @@ def main() -> None:
         text.input(lambda: (None, None), None, [pid, idx])   # typed by hand: correct person unknown
         for trig in (btn.click, text.submit):
             trig(run, [text, lang, mistake, severity, pid], [info, g_ours, g_base, used])
-    ui.launch(inbrowser=True, allowed_paths=[str(Path(cfg["data"]["image_root"]).resolve())])
+    ui.launch(inbrowser=True, allowed_paths=[str(Path(cfg["data"]["image_root"]).resolve())],
+              theme=theme(), css=css())
 
 
 if __name__ == "__main__":

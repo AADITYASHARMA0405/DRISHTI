@@ -47,8 +47,12 @@
   > against 56% and 53% when translating first."
 
 ## 5. Your own description (30 seconds)
-Type something like *"a woman in a white top and black trousers carrying a red bag"* and press Enter.
-(No ✓ here – the system cannot know who you meant.)
+Type something like *"a woman in a white top and black trousers carrying a red bag"* or *"a man in a dark
+blue down coat riding a yellow bike"* and press Enter. (No ✓ here – the system cannot know who you meant.)
+* **Describe clothes that exist in this footage** (coats, jackets, jeans, backpacks, bikes): the 1,000 images
+  are winter street scenes from RSTPReid. *"A girl in a red kurta"* returns women in long red coats – the
+  closest match, which is correct behaviour. If asked: *"There are no kurtas in this public dataset; Indian
+  clothing is exactly why we are building Indic-PEDES."*
 
 ## 6. Close, on the website (30 seconds)
 Switch back to the website and scroll to **The evidence** (bars) and **An honest check**.
