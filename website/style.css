@@ -90,6 +90,7 @@ h1, h2, h3 { color: var(--ink); text-wrap: balance; margin: 0; }
 .section-sub { max-width: 64ch; color: var(--muted); margin: 22px 0 0; }
 section { padding: clamp(96px, 14vh, 160px) var(--pad); }
 section > * { max-width: var(--max); margin-left: auto; margin-right: auto; }
+section > :is(.section-sub, .switch, .quote, .pull, .honest, .faq, .story__lead) { margin-left: max(0px, calc((100% - var(--max)) / 2)); }
 
 /* ---------- motion primitives ---------- */
 .stagger > * { display: inline-block; opacity: .001; filter: blur(10px); transform: translateY(12px);
