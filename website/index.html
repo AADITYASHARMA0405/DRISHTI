@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRISHTI · Find the person the witness remembers</title>
+<meta name="description" content="DRISHTI searches CCTV images from a witness's description, even when the witness gets details wrong or speaks Hindi or Kannada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1628'/%3E%3Cpath d='M5 16s4-7 11-7 11 7 11 7-4 7-11 7S5 16 5 16Z' fill='none' stroke='%234ecb71' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%234ecb71'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#story">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="DRISHTI, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16Z"/><circle cx="16" cy="16" r="3.5"/></svg>
+    DRISHTI
+  </a>
+  <nav aria-label="Sections">
+    <ul class="nav__links">
+      <li><a href="#story">Problem</a></li>
+      <li><a href="#steps">How it works</a></li>
+      <li><a href="#mistakes">Mistakes</a></li>
+      <li><a href="#languages">Languages</a></li>
+      <li><a href="#evidence">Results</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn--primary btn--sm" href="http://127.0.0.1:7860" target="_blank" rel="noopener">Live demo</a>
+</header>
+
+<main id="top">
+
+<!-- CH.1 THE HOOK -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <h1 id="hero-title" class="stagger">
+      <span style="--i:0">Find</span> <span style="--i:1">the</span> <span style="--i:2">person</span>
+      <span style="--i:3">the</span> <span style="--i:4">witness</span> <em style="--i:5">remembers.</em>
+    </h1>
+    <p class="hero__sub rise" style="--d:.55s">DRISHTI searches CCTV images from a description in words, even when the witness gets details wrong or describes the person in Hindi or Kannada.</p>
+    <div class="hero__actions rise" style="--d:.7s">
+      <a class="btn btn--primary" href="http://127.0.0.1:7860" target="_blank" rel="noopener">Open the live demo
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4"/></svg></a>
+      <a class="btn btn--ghost" href="#steps">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5v9l7-4.5-7-4.5Z"/></svg>See how it works</a>
+    </div>
+  </div>
+
+  <figure class="scan" aria-label="Animated example: a witness description searches 1,000 camera images and the matching person comes into focus">
+    <div class="scan__frame">
+      <div class="scan__hud" aria-hidden="true">
+        <span class="scan__rec"><i></i>SEARCH</span>
+        <span class="scan__count">1,000 images · <b id="scan-ms">— ms</b></span>
+      </div>
+      <ol class="scan__wall" id="scan-wall" aria-hidden="true"></ol>
+      <div class="scan__query">
+        <span class="scan__label">Witness</span>
+        <p id="scan-text" aria-live="off"></p>
+      </div>
+    </div>
+    <figcaption class="scan__cap">A real test description from RSTPReid. Green frames are the correct person; numbers are DRISHTI's ranking.</figcaption>
+  </figure>
+
+  <a class="hero__scroll" href="#story" aria-label="Scroll to the story"><span></span></a>
+</section>
+
+<!-- CH.2 THE STORY -->
+<section class="story" id="story" aria-labelledby="story-title">
+  <h2 id="story-title" class="story__lead reveal">A witness never says <em>“person 4082.”</em><br>They say <em>“a woman in a pink hooded coat, on her phone.”</em></h2>
+  <div class="story__body">
+    <p class="reveal">When a crime or a missing-person case happens, the police often have nothing but a witness's words. Checking hours of CCTV by hand, looking for a pink coat, is slow work, and every hour counts.</p>
+    <p class="reveal">Text-to-person search can rank camera images by a description. But the published models assume a perfect description, written in English. Real witnesses forget, blur, and misremember. In India, they often describe the person in Hindi or Kannada, typed in English letters on a phone.</p>
+    <p class="reveal">DRISHTI (<span class="deva" lang="hi">दृष्टि</span>, <i>sight</i>) is built for that witness.</p>
+  </div>
+</section>
+
+<!-- CH.3 THE STEPS -->
+<section class="steps" id="steps" aria-labelledby="steps-title">
+  <h2 id="steps-title" class="section-title reveal">How it <em>works</em></h2>
+  <ol class="steps__panel">
+    <li class="steps__item reveal">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 12h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7h-4a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z"/><path d="M15 21h18M15 26h11"/></svg>
+      <h3>The witness describes</h3>
+      <p>In plain words, in English, Hindi or Kannada, native script or English letters. No form to fill in.</p>
+    </li>
+    <li class="steps__item reveal">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M24 9v30M10 19h28M10 29h28"/><path d="M24 9c-6 4-6 26 0 30M24 9c6 4 6 26 0 30"/></svg>
+      <h3>DRISHTI reads the meaning</h3>
+      <p>A model trained on simulated witness mistakes turns the words into a vector. Hindi and Kannada are read directly by an Indian-language encoder, without translation.</p>
+    </li>
+    <li class="steps__item reveal">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="9" height="28" rx="2"/><rect x="19.5" y="10" width="9" height="28" rx="2"/><rect x="32" y="10" width="9" height="28" rx="2"/><path d="M9 43h5"/></svg>
+      <h3>It ranks every image</h3>
+      <p>All 1,000 camera images are ranked in about 10 milliseconds. An officer checks the top of the list. It is a shortlist, never an identification.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- CH.4 THE PAUSE: witness mistakes -->
+<section class="mistakes" id="mistakes" aria-labelledby="mistakes-title">
+  <div class="mistakes__bg" aria-hidden="true"></div>
+  <div class="mistakes__inner">
+    <h2 id="mistakes-title" class="section-title reveal">Witnesses get things <em>wrong.</em></h2>
+    <p class="section-sub reveal">“Hood” becomes “hat”. Black shoes become grey. We trained DRISHTI on thousands of simulated witness mistakes: details left out, made vague, or remembered wrongly.</p>
+
+    <div class="switch reveal" role="tablist" aria-label="Description to search with">
+      <button role="tab" aria-selected="true" data-mis="en" id="tab-correct">What she wore</button>
+      <button role="tab" aria-selected="false" data-mis="mistake" id="tab-wrong">What the witness said</button>
+      <span class="switch__thumb" aria-hidden="true"></span>
+    </div>
+
+    <blockquote class="quote reveal" id="mis-text" aria-live="polite"></blockquote>
+
+    <div class="race reveal">
+      <div class="race__row">
+        <div class="race__head"><span class="race__name">DRISHTI</span><span class="race__rank" id="mis-rank-ours"></span></div>
+        <ol class="strip" id="mis-ours"></ol>
+      </div>
+      <div class="race__row race__row--muted">
+        <div class="race__head"><span class="race__name">Standard model</span><span class="race__rank" id="mis-rank-base"></span></div>
+        <ol class="strip" id="mis-base"></ol>
+      </div>
+    </div>
+
+    <p class="pull reveal">Over the whole test set, with three wrong details, DRISHTI puts the right person first <b>29.5%</b> of the time. The standard model manages <b>25.4%</b>.</p>
+  </div>
+</section>
+
+<!-- CH.5 THE REWARDS: languages -->
+<section class="langs" id="languages" aria-labelledby="langs-title">
+  <h2 id="langs-title" class="section-title reveal">Hindi and Kannada, read <em>directly.</em></h2>
+  <p class="section-sub reveal">The usual shortcut is machine translation to English first. It is slow, and it drops clothing words: <i>kurta</i> became “robe”, <i>dupatta</i> became “sweater”. We trained Google's MuRIL, a model that knows 17 Indian languages, to read the description itself.</p>
+
+  <div class="switch switch--3 reveal" role="tablist" aria-label="Language">
+    <button role="tab" aria-selected="true" data-lang="hi" lang="hi">हिन्दी</button>
+    <button role="tab" aria-selected="false" data-lang="kn">Kannada, in English letters</button>
+    <span class="switch__thumb" aria-hidden="true"></span>
+  </div>
+
+  <div class="paths reveal">
+    <div class="path path--ours">
+      <p class="path__query" id="lang-text"></p>
+      <div class="path__meta"><span>DRISHTI reads it directly</span><span class="path__time">~70 ms</span><span class="race__rank" id="lang-rank-ours"></span></div>
+      <ol class="strip" id="lang-ours"></ol>
+    </div>
+    <div class="path path--tr">
+      <p class="path__query path__query--en" id="lang-via"></p>
+      <div class="path__meta"><span>Translated to English first</span><span class="path__time">~5 s</span><span class="race__rank" id="lang-rank-tr"></span></div>
+      <ol class="strip" id="lang-tr"></ol>
+    </div>
+  </div>
+
+  <table class="ledger reveal">
+    <caption>Right person ranked first, 2,000 test descriptions</caption>
+    <thead><tr><th scope="col">Described in</th><th scope="col">Translate, then search</th><th scope="col">DRISHTI, read directly</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Hindi</th><td>55.6%</td><td><b>62.4%</b></td></tr>
+      <tr><th scope="row">Kannada</th><td>53.1%</td><td><b>58.4%</b></td></tr>
+      <tr><th scope="row">Hindi, in English letters</th><td>55.7%</td><td><b>61.6%</b></td></tr>
+      <tr><th scope="row">Kannada, in English letters</th><td>52.1%</td><td><b>56.4%</b></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CH.6 THE ANSWERS: evidence + FAQ -->
+<section class="evidence" id="evidence" aria-labelledby="evidence-title">
+  <h2 id="evidence-title" class="section-title reveal">The <em>evidence.</em></h2>
+  <p class="section-sub reveal">RSTPReid test set: 1,000 camera images of people the model never saw during training. Rank-1 = how often the top result is the right person. Average of three training runs.</p>
+
+  <div class="bars reveal" role="table" aria-label="Rank-1 accuracy, standard model versus DRISHTI">
+    <div class="bars__key" role="row"><span role="columnheader">Description</span><span role="columnheader"><i class="k k--base"></i>Standard model</span><span role="columnheader"><i class="k k--ours"></i>DRISHTI</span></div>
+    <div class="bars__row" role="row" style="--b:59.4;--o:61.5"><span role="rowheader">Correct</span><span role="cell" class="bar bar--base"><b>59.4</b></span><span role="cell" class="bar bar--ours"><b>61.5</b></span></div>
+    <div class="bars__row" role="row" style="--b:25.4;--o:29.5"><span role="rowheader">3 details wrong</span><span role="cell" class="bar bar--base"><b>25.4</b></span><span role="cell" class="bar bar--ours"><b>29.5</b></span></div>
+    <div class="bars__row" role="row" style="--b:27.3;--o:31.8"><span role="rowheader">3 details left out</span><span role="cell" class="bar bar--base"><b>27.3</b></span><span role="cell" class="bar bar--ours"><b>31.8</b></span></div>
+    <div class="bars__row" role="row" style="--b:29.1;--o:33.3"><span role="rowheader">Severe mix of mistakes</span><span role="cell" class="bar bar--base"><b>29.1</b></span><span role="cell" class="bar bar--ours"><b>33.3</b></span></div>
+    <div class="bars__row" role="row" style="--b:52.8;--o:62.4"><span role="rowheader">Hindi*</span><span role="cell" class="bar bar--base"><b>52.8</b></span><span role="cell" class="bar bar--ours"><b>62.4</b></span></div>
+  </div>
+  <p class="note reveal">* Hindi: standard model translates first; DRISHTI reads Hindi directly (one training run). Published results on this dataset are about 60% on correct descriptions.</p>
+
+  <aside class="honest reveal">
+    <h3>An honest check</h3>
+    <p>DRISHTI's final weights are an average of a standard model and our mistake-trained model. Averaging two <i>standard</i> models also helps on correct descriptions (62.8%), but it does worse when the witness gets details wrong (26.6%). So averaging gives a general boost, and the mistake training is what adds the tolerance.</p>
+  </aside>
+
+  <div class="faq" id="faq">
+    <h2 class="section-title section-title--sm reveal">Questions</h2>
+    <details class="faq__item reveal">
+      <summary>Does DRISHTI recognise faces?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+      <div class="faq__body"><p>No. It matches clothing and appearance from words. Faces are never used, and our own dataset tools blur every face before anything is stored.</p></div>
+    </details>
+    <details class="faq__item reveal">
+      <summary>Is a match an identification?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+      <div class="faq__body"><p>Never. DRISHTI produces a ranked shortlist for an officer to check. With a correct description, the right person is first about 6 times in 10 and in the top ten about 9 times in 10.</p></div>
+    </details>
+    <details class="faq__item reveal">
+      <summary>How were the witness mistakes made?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+      <div class="faq__body"><p>A simulator rewrites descriptions the way people misremember: it leaves details out, makes them vague (“navy” to “dark”), or changes them (“black” to “grey”). The test sets are frozen so every model faces the same mistakes.</p></div>
+    </details>
+    <details class="faq__item reveal">
+      <summary>Where do the Hindi and Kannada descriptions come from?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+      <div class="faq__body"><p>For now, machine translations of the English test descriptions, plus English-letter versions. Real witness statements from native speakers are the true test, and that is what our planned dataset collects.</p></div>
+    </details>
+    <details class="faq__item reveal">
+      <summary>What is not done yet?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+      <div class="faq__body"><p>Indic-PEDES, our own dataset of Indian people in Indian clothing: the software is ready, and recording needs ethics approval and volunteers. After that: searching video directly and adapting to Indian attire.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- CH.7 THE FAREWELL -->
+<section class="close" aria-labelledby="close-title">
+  <h2 id="close-title" class="reveal">See it search, <em>live.</em></h2>
+  <p class="reveal">Type what a witness would say. Add mistakes. Switch to Hindi.</p>
+  <a class="btn btn--primary btn--lg reveal" href="http://127.0.0.1:7860" target="_blank" rel="noopener">Open the live demo
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4"/></svg></a>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__brand">
+    <span class="nav__logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16Z"/><circle cx="16" cy="16" r="3.5"/></svg>DRISHTI</span>
+    <p>Witness-robust, multilingual person search.<br>RV College of Engineering · ANN and Deep Learning (AI253IA) · 2026</p>
+  </div>
+  <ul class="foot__links">
+    <li><a href="https://github.com/AADITYASHARMA0405/DRISHTI" target="_blank" rel="noopener">Source code</a></li>
+    <li><a href="http://127.0.0.1:7860" target="_blank" rel="noopener">Live demo</a></li>
+    <li><a href="#evidence">Results</a></li>
+  </ul>
+  <p class="foot__fine">Images: RSTPReid research dataset. A shortlist for human review, never an identification.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
