@@ -26,7 +26,7 @@ Noto Sans Devanagari for Hindi. Fluid sizes with `clamp()`; display max ~5.4rem;
 Numbers in ranks, tables and bars use tabular numerals.
 
 ## Components
-- Glass pill nav (blur 20px), solid navy after 40px scroll; active section highlighted.
+- Glass pill nav (blur 20px), solid black after 40px scroll; active section highlighted.
 - Buttons: cream pill with black text (primary, the only filled control), translucent ghost pill; press = scale(.97).
 - Tile: 2:5 pedestrian crop, 8px radius; states blurred → ranked (sharper, rank chip) → hit (sharp, cream outline + cream chip) → gone (dim).
 - Segmented switch with a sliding cream thumb (arrow-key navigable).
