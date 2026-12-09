@@ -170,7 +170,7 @@ section > :is(.section-sub, .switch, .quote, .pull, .honest, .faq, .story__lead)
 .story__body p:last-child i { color: var(--accent); }
 .story__body .deva { font-style: normal; font-size: .9em; }
 .story > .story__lead, .story > .story__body { width: 100%; }
-.story { max-width: var(--max); margin: 0 auto; }
+.story { max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; }
 
 /* ---------- CH3 steps ---------- */
 .steps__panel { list-style: none; padding: 0; margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr);
@@ -192,7 +192,7 @@ section > :is(.section-sub, .switch, .quote, .pull, .honest, .faq, .story__lead)
 .mistakes__bg img { width: 100%; aspect-ratio: 2 / 5; object-fit: cover; border-radius: 4px; }
 .mistakes::after { content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, var(--bg-3) 0%, rgba(11,10,9,.72) 18%, rgba(11,10,9,.82) 82%, var(--bg) 100%); }
-.mistakes__inner { padding: 0 var(--pad); }
+.mistakes__inner { padding: 0 var(--pad); max-width: calc(var(--max) + 2 * var(--pad)); }
 .switch { position: relative; display: inline-flex; margin-top: 40px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
 .switch button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; padding: 11px 22px; border-radius: 999px;
   font: 500 .94rem/1 var(--sans); color: var(--muted); transition: color .25s ease; white-space: nowrap; }
@@ -277,7 +277,7 @@ section > :is(.section-sub, .switch, .quote, .pull, .honest, .faq, .story__lead)
 .close { text-align: center; padding-top: clamp(120px, 18vh, 200px); padding-bottom: clamp(120px, 18vh, 200px); }
 .close h2 { font: 400 clamp(2.6rem, 6vw, 5.2rem)/1.05 var(--serif); letter-spacing: -.025em; }
 .close p { color: var(--muted); margin: 22px auto 40px; }
-.foot { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 48px; padding: 56px var(--pad) 40px; border-top: 1px solid var(--line); background: #070706; }
+.foot { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 48px; padding: 56px max(var(--pad), calc((100% - var(--max)) / 2)) 40px; border-top: 1px solid var(--line); background: #070706; }
 .foot > * { margin: 0; }
 .foot__brand p { margin: 14px 0 0; color: var(--dim); font-size: .9rem; }
 .foot__links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: flex-end; align-self: start; }
