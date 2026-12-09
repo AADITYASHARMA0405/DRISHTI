@@ -316,7 +316,7 @@ RAM (~4 s/step); frozen, 3 steps/s, ~13 min/epoch. Best val R1 (Hindi+Kannada, n
 | Kannada romanized | 52.10 | **56.35** (+4.3) |
 | English (clean) | 61.55 | 63.95 |
 
-* Reading Hindi/Kannada directly is better than translating, and much faster (~70 ms vs ~5 s for NLLB on
+* Reading Hindi/Kannada directly is better than translating, and much faster (~70 ms vs ~2.5–3 s for NLLB on
   the laptop GPU). Hindi is now within 1 point of English. **AC5's open question is answered.**
 * Caveats: one seed. The Hindi/Kannada test queries are NLLB machine translations of the English test
   captions, and the student was trained on NLLB translations (of *other* captions), so it is matched to

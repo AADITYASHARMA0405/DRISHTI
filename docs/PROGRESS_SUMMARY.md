@@ -175,7 +175,7 @@ mistakes. Both facts go into the paper.
 machine-translated to English, which loses clothing words (*kurta* → *robe*). We taught an Indian-language
 model from Google (MuRIL) to turn a Hindi, Kannada or Roman-letter description into the same "meaning
 vector" our English model makes for the English description. It learned from 37,000 training descriptions
-that we machine-translated (never the test ones). It takes about 70 milliseconds instead of ~5 seconds of
+that we machine-translated (never the test ones). It takes about 70 milliseconds instead of ~3 seconds of
 translation, and it finds the right person first more often:
 
 | Description in | Translate to English, then search | **Read directly (ours)** |
@@ -187,6 +187,17 @@ translation, and it finds the right person first more often:
 
 Hindi now works almost as well as English (61.6). One training run only; the test descriptions are machine
 translations, so real witness statements in Hindi/Kannada are the true test (needs Phase 2 data).
+
+## Presentation kit (for the Friday demo)
+
+* **Project website** (`website/index.html`, works offline, fonts bundled): the DRISHTI story in seven chapters,
+  a live-search animation built from the final model's real results, the witness-mistake and Hindi/Kannada
+  examples, the results bars and the honest control. `scripts/export_site_data.py` regenerates its data.
+* **Live demo** (`demo/drishti_demo.py`): ours vs baseline side by side, random test examples, simulated
+  witness mistakes, five language modes. Tested on 9 December: every language × mistake mode works; search
+  takes tens of milliseconds, the baseline's translation ~2.5–3 s.
+* **One double-click** (`start_demo.bat`) opens the website and starts the demo; `docs/DEMO_SCRIPT.md` is the
+  6-minute script with numbers and fallbacks.
 
 ## What comes next
 

@@ -1,53 +1,61 @@
-# DRISHTI – live demo script (about 5 minutes)
+# DRISHTI – live demo script (about 6 minutes)
 
 ## Before the examiners arrive (5 minutes)
 1. Plug in the charger. Close Docker, OneDrive, and other heavy apps.
-2. Double-click **`start_demo.bat`** in `D:\ANN\drishti`. Wait for the browser to open
-   (about 1½–2 minutes while the models load and warm up). Internet is **not** needed.
-3. Do one practice search so everything is warmed up.
-4. If the browser does not open by itself, go to **http://127.0.0.1:7860**.
+2. Double-click **`start_demo.bat`** in `D:\ANN\drishti`. It opens two things:
+   * the **project website** straight away (`website\index.html`), which you present from first;
+   * the **live demo** in a new browser tab after about 1½–2 minutes, once the models load and warm up.
+   Internet is **not** needed for either.
+3. In the demo tab, press **Random test example** once so everything is warm.
+4. Go back to the website tab and scroll to the top.
+5. If the demo tab does not open by itself, go to **http://127.0.0.1:7860**. Keep the black window open.
 
-## 1. The problem (30 seconds – say this)
-> "When a crime or a missing-person case happens, police often only have a witness's words: *a man in a
-> black jacket and blue jeans*. Searching hours of CCTV by hand is slow. DRISHTI searches the camera
-> images from the description. Two things make this hard in India: witnesses make mistakes, and they
-> describe people in Hindi or Kannada, often typed in English letters."
+## 1. The story, on the website (1½ minutes)
+* **Opening screen:** let the search animation play once.
+  > "A witness's words go in, 1,000 camera images are ranked, and the right person comes into focus.
+  > This is a real test description, and those are our model's real results."
+* Scroll to **"A witness never says person 4082"**:
+  > "Police often have only a witness's words. Witnesses make mistakes, and in India they often describe
+  > people in Hindi or Kannada, typed in English letters. Published models ignore both."
+* Scroll to **How it works**: describe, read, rank. *"A shortlist for a human, never an identification.
+  Faces are never used."*
+* Click **Open the live demo**, or switch to the demo tab.
 
-## 2. Basic search (1 minute)
-* Click **Random test example**. A real description from the test set appears; the system has never seen
-  this person.
-* Point at the two rows of results: **DRISHTI (ours)** on top, **Baseline** below. Green ticks mark the
-  correct person, and the line above shows the **rank of the correct person** for each model.
-* Point at the search time (about 10 milliseconds over 1,000 images).
-> "Faces are never used – it matches on clothing and appearance only."
+## 2. Basic search, live (1 minute)
+* Click **Random test example**. A real test description appears; the system has never seen this person.
+* Point at the two rows: **DRISHTI (ours)** on top, **Baseline** below. "✓ correct person" marks the right
+  person, and the line above shows the **rank of the correct person** for each model.
+* Point at the search time (tens of milliseconds over 1,000 images).
 
-## 3. Witness mistakes (1½ minutes) – the main idea
+## 3. Witness mistakes, live (1½ minutes) – the main idea
 * Keep the same example. Choose **Get details wrong**, set **How many mistakes = 3**, press **Search**.
-* Read the damaged description aloud (the system shows it), e.g. *blue jeans → grey jeans*.
-* Compare the ranks: ours usually keeps the correct person higher than the baseline.
-* Try **Leave details out** as well.
-> "Real witnesses forget details, say 'dark' instead of 'navy', or get a colour wrong. We trained the model
-> on simulated witness mistakes. On descriptions with three wrong details our model finds the right person
-> first 29.5% of the time against 25.4% for the standard model – and it is also better on correct
-> descriptions (61.5% vs 59.4%), above the ~60% published for this dataset."
+* Read the damaged description aloud (it is shown), e.g. *black shoes → grey shoes*.
+* Compare the ranks. Try **Leave details out** as well.
+* **If the baseline wins on this example**, say: *"On any single description either model can win – over
+  2,000 test descriptions ours wins"*, and press **Random test example** again.
+  > "We trained the model on simulated witness mistakes. With three wrong details it finds the right person
+  > first 29.5% of the time against 25.4% for the standard model, and it is also better on correct
+  > descriptions: 61.5% vs 59.4%, above the ~60% published for this dataset."
 
-## 4. Hindi and Kannada (1 minute)
+## 4. Hindi and Kannada, live (1 minute)
 * Set Mistakes back to **None**. With an example loaded, switch **Language** to **Hindi** – the same
-  description appears in Hindi. Search. Then try **Hindi (romanized)** and **Kannada**.
-* Point at the line that says how DRISHTI read it (directly, or translated first) and the English
-  translation the baseline used.
-* Point at the timings: translation ~5 seconds, DRISHTI ~70 milliseconds.
-> "Simply translating to English loses clothing words – *kurta* became *robe*, *dupatta* became *sweater* –
-> and it is slow. So we trained an Indian-language encoder (Google's MuRIL) to read Hindi and Kannada
-> directly: 62% top-1 in Hindi and 58% in Kannada, against 56% and 53% when translating first."
+  description appears in Hindi. Search. Then try **Kannada (romanized)**.
+* Point at the line *"DRISHTI reads the Hindi/Kannada directly"* and at the English translation the
+  baseline needed, with its time (~3 seconds) against DRISHTI's search time (tens of milliseconds).
+  > "Translating to English is slow and loses clothing words – *kurta* became *robe*. We trained Google's
+  > Indian-language model MuRIL to read Hindi and Kannada directly: 62% top-1 in Hindi and 58% in Kannada,
+  > against 56% and 53% when translating first."
 
 ## 5. Your own description (30 seconds)
-Type something like *"a woman in a white top and black trousers carrying a red bag"* and search. (No green
-ticks here – the system cannot know who you meant.)
+Type something like *"a woman in a white top and black trousers carrying a red bag"* and press Enter.
+(No ✓ here – the system cannot know who you meant.)
 
-## 6. Close (30 seconds)
-> "Results are a shortlist for a human to check, never an automatic identification. Next steps are our own
-> Indian dataset (Indic-PEDES – tools are ready, recording needs ethics approval) and searching video."
+## 6. Close, on the website (30 seconds)
+Switch back to the website and scroll to **The evidence** (bars) and **An honest check**.
+> "Results are a shortlist for a human to check, never an identification. We also report our control:
+> averaging two standard models helps on correct descriptions but not on mistaken ones – the mistake training
+> is what adds the tolerance. Next: our own Indian dataset, Indic-PEDES – the tools are ready, recording
+> needs ethics approval – and searching video."
 
 ## Numbers to remember
 | | Baseline | DRISHTI (ours) |
@@ -57,10 +65,12 @@ ticks here – the system cannot know who you meant.)
 | 3 details left out | 27.3% | **31.8%** |
 | Hindi / Kannada (baseline translates; ours reads directly) | 52.8% / 49.8% | **62.4% / 58.4%** |
 | Hindi / Kannada in English letters | 52.9% / 48.6% | **61.6% / 56.4%** |
-| Search time | – | ~10 ms for 1,000 images (+ ~70 ms to read Hindi/Kannada) |
+| Search time | – | tens of ms for 1,000 images; translation adds ~3 s for the baseline |
 
 ## If something goes wrong
+* **The demo never opens:** wait 2 minutes, then go to http://127.0.0.1:7860. If the black window shows an
+  error, close it and double-click `start_demo.bat` again.
+* **The demo will not start at all:** present from the website – its mistake and language chapters show
+  the final models' real results for a test example, with the same numbers.
 * **Window closed / browser closed:** double-click `start_demo.bat` again.
-* **Very slow first search:** normal – the models load on first use. Search again.
-* **Hindi/Kannada takes ~5 s:** that is the *baseline's* translation step; DRISHTI's own time is shown separately (~70 ms).
-* **Very first search after start is slower:** normal; later ones are fast.
+* **Hindi/Kannada takes ~3 s:** that is the *baseline's* translation step; DRISHTI's own time is shown separately.
