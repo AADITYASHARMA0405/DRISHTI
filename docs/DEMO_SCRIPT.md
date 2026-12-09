@@ -3,7 +3,7 @@
 ## Before the examiners arrive (5 minutes)
 1. Plug in the charger. Close Docker, OneDrive, and other heavy apps.
 2. Double-click **`start_demo.bat`** in `D:\ANN\drishti`. Wait for the browser to open
-   (about 30–60 seconds while the models load). Internet is **not** needed.
+   (about 1½–2 minutes while the models load and warm up). Internet is **not** needed.
 3. Do one practice search so everything is warmed up.
 4. If the browser does not open by itself, go to **http://127.0.0.1:7860**.
 
@@ -36,9 +36,10 @@
   description appears in Hindi. Search. Then try **Hindi (romanized)** and **Kannada**.
 * Point at the line that says how DRISHTI read it (directly, or translated first) and the English
   translation the baseline used.
-> "Simply translating to English loses a quarter of the clothing words – *kurta* became *robe*, *dupatta*
-> became *sweater*. So we trained an Indian-language encoder (Google's MuRIL) to understand Hindi and
-> Kannada directly."
+* Point at the timings: translation ~5 seconds, DRISHTI ~70 milliseconds.
+> "Simply translating to English loses clothing words – *kurta* became *robe*, *dupatta* became *sweater* –
+> and it is slow. So we trained an Indian-language encoder (Google's MuRIL) to read Hindi and Kannada
+> directly: 62% top-1 in Hindi and 58% in Kannada, against 56% and 53% when translating first."
 
 ## 5. Your own description (30 seconds)
 Type something like *"a woman in a white top and black trousers carrying a red bag"* and search. (No green
@@ -54,10 +55,12 @@ ticks here – the system cannot know who you meant.)
 | Correct description, top result right | 59.4% | **61.5%** |
 | 3 wrong details | 25.4% | **29.5%** |
 | 3 details left out | 27.3% | **31.8%** |
-| Hindi / Kannada (translated) | 52.8% / 49.8% | **55.5% / 53.0%** |
-| Search time | – | ~10 ms for 1,000 images |
+| Hindi / Kannada (baseline translates; ours reads directly) | 52.8% / 49.8% | **62.4% / 58.4%** |
+| Hindi / Kannada in English letters | 52.9% / 48.6% | **61.6% / 56.4%** |
+| Search time | – | ~10 ms for 1,000 images (+ ~70 ms to read Hindi/Kannada) |
 
 ## If something goes wrong
 * **Window closed / browser closed:** double-click `start_demo.bat` again.
 * **Very slow first search:** normal – the models load on first use. Search again.
-* **Hindi/Kannada slow (1–2 s):** that is the translation step; English is instant.
+* **Hindi/Kannada takes ~5 s:** that is the *baseline's* translation step; DRISHTI's own time is shown separately (~70 ms).
+* **Very first search after start is slower:** normal; later ones are fast.

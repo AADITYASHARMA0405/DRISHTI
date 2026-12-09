@@ -86,6 +86,13 @@ def main() -> None:
     norm, sim = QueryNormaliser(), WitnessNoiseSimulator()
     sets = {L: load_query_set(f"query_sets/rstpreid/{'clean' if L == 'en' else L}.json")["queries"]
             for L in LANGUAGES}
+    print("[demo] warming up (translator, encoders) ...")          # so the first live search is fast
+    for L in LANGUAGES:
+        q = sets[L][0]["text"]
+        base.rank(base.encode(norm.to_english(q, L) if L != "en" else q))
+        if student is not None:
+            with torch.no_grad():
+                student.encode_text([q])
 
     def pick(lang):
         i = random.randrange(len(sets["en"]))

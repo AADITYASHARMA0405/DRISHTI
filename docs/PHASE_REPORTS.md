@@ -296,5 +296,30 @@ seed, α = 0.5 fixed in advance (WiSE-FT style). `scripts/run_interp.sh` builds 
 * α sweep on seed 1 (side check, not used for selection): α 0.3 / 0.5 / 0.7 → clean 62.15 / 61.55 / 61.40,
   commission s3 28.5 / 30.7 / 31.45, mixed s3 32.4 / 33.85 / 35.0 – a smooth trade-off knob.
 
-**Next in Phase 3:** a text encoder that reads Hindi and Kannada directly (distil a multilingual encoder into
-CLIP's text space), Indian-attire adaptation (IndoFashion), and an attribute head.
+## Phase 3 step 2 – Hindi/Kannada text encoder (no translation at search time)
+
+Multilingual-CLIP-style distillation (`drishti/models/multilingual.py`, `train_multilingual.py`,
+`scripts/run_multilingual.sh`). Student: MuRIL (`google/muril-base-cased`), mean-pooled, Linear 768→512,
+L2-normalised. Teacher: the interpolated model (seed 1); the image side and gallery are untouched.
+Loss: (1 − cos) + in-batch InfoNCE (τ 0.05) to the teacher's vector for the English caption.
+Data: every train/val caption translated with NLLB-200 600M (even index → Hindi, odd → Kannada) plus ITRANS
+romanization (`scripts/translate_train_captions.py`, refuses the test split); each caption gives three
+examples (English, native script, romanized). 8 epochs, batch 64, lr 3e-5 (encoder) / 1e-3 (projection).
+MuRIL's 197k-word embedding table is frozen: training it with AdamW overflowed the 6 GB GPU into system
+RAM (~4 s/step); frozen, 3 steps/s, ~13 min/epoch. Best val R1 (Hindi+Kannada, native+romanized) 40.1 at epoch 6.
+
+| Test query set (R1, seed 1) | Interp model, translate → search | **MuRIL student, direct** |
+|---|---|---|
+| Hindi | 55.55 | **62.40** (+6.9) |
+| Kannada | 53.10 | **58.40** (+5.3) |
+| Hindi romanized | 55.65 | **61.60** (+6.0) |
+| Kannada romanized | 52.10 | **56.35** (+4.3) |
+| English (clean) | 61.55 | 63.95 |
+
+* Reading Hindi/Kannada directly is better than translating, and much faster (~70 ms vs ~5 s for NLLB on
+  the laptop GPU). Hindi is now within 1 point of English. **AC5's open question is answered.**
+* Caveats: one seed. The Hindi/Kannada test queries are NLLB machine translations of the English test
+  captions, and the student was trained on NLLB translations (of *other* captions), so it is matched to
+  NLLB's style; real witness Hindi/Kannada (Indic-PEDES, Phase 2) is the true test.
+
+**Remaining in Phase 3 (future work):** Indian-attire adaptation (IndoFashion) and an attribute head.

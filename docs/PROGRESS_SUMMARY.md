@@ -145,7 +145,7 @@ progress and resumed automatically.
 
 ---
 
-## Phase 3 – the full model — ⏳ step 1 done
+## Phase 3 – the full model — ✅ steps 1 and 2 done
 
 **Step 1 goal:** make the robust model as good as the baseline on *correct* descriptions while keeping its
 advantage on mistaken ones (the one Phase 1 requirement only partly met).
@@ -171,6 +171,23 @@ better on correct descriptions (62.8) – but it is clearly worse on mistaken on
 So: averaging gives the general boost, and our robust training adds the extra tolerance of witness
 mistakes. Both facts go into the paper.
 
+**Step 2 – reading Hindi and Kannada directly.** Before, a Hindi or Kannada description was first
+machine-translated to English, which loses clothing words (*kurta* → *robe*). We taught an Indian-language
+model from Google (MuRIL) to turn a Hindi, Kannada or Roman-letter description into the same "meaning
+vector" our English model makes for the English description. It learned from 37,000 training descriptions
+that we machine-translated (never the test ones). It takes about 70 milliseconds instead of ~5 seconds of
+translation, and it finds the right person first more often:
+
+| Description in | Translate to English, then search | **Read directly (ours)** |
+|---|---|---|
+| Hindi | 55.6 | **62.4** |
+| Kannada | 53.1 | **58.4** |
+| Hindi in English letters | 55.7 | **61.6** |
+| Kannada in English letters | 52.1 | **56.4** |
+
+Hindi now works almost as well as English (61.6). One training run only; the test descriptions are machine
+translations, so real witness statements in Hindi/Kannada are the true test (needs Phase 2 data).
+
 ## What comes next
 
 **Phase 2 – Indic-PEDES, our own Indian dataset** (needs real-world work):
@@ -179,8 +196,7 @@ the video, blurring faces, labelling clothing and colours (two people label each
 Hindi / Kannada descriptions from native speakers. The software for this (person cropping, face blurring,
 labelling setup) is the next thing built; the recording itself needs you, ethics approval and volunteers.
 
-**Phase 3 – remaining steps:** a text encoder that understands Hindi and Kannada directly instead of
-translating, an image encoder adapted to Indian clothing (IndoFashion dataset), a clothing-attribute
-matching part.
+**Phase 3 – remaining steps (future work):** an image encoder adapted to Indian clothing (IndoFashion
+dataset) and a clothing-attribute matching part.
 
 **Later phases:** video (4), paper-quality experiments and comparisons (5), writing and submission (6).

@@ -88,7 +88,10 @@ def main(argv=None) -> dict:
     target = {c: i for i, c in enumerate(tc["caps"])}
 
     model = MultilingualTextEncoder(a.student, embed_dim=tc["feats"].shape[1]).to(device)
-    opt = torch.optim.AdamW([{"params": model.encoder.parameters(), "lr": a.lr},
+    # MuRIL's 197k-word embedding table is ~150M of its 237M weights; training it with AdamW does not fit a
+    # 6 GB GPU (spills to system RAM, ~10x slower). Freeze it - the word vectors are already multilingual.
+    model.encoder.embeddings.word_embeddings.requires_grad_(False)
+    opt = torch.optim.AdamW([{"params": [p for p in model.encoder.parameters() if p.requires_grad], "lr": a.lr},
                              {"params": model.proj.parameters(), "lr": a.lr_proj}], weight_decay=0.01)
     steps_per_epoch = len(train_ex) // a.batch_size
     total, warm = a.epochs * steps_per_epoch, steps_per_epoch // 2
